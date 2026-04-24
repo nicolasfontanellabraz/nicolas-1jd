@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetGram - Feed</title>
+    <style>
+        :root {
+            --primary: #ff8c00;
+            --secondary: #6b4f4f;
+            --bg: #f0f2f5;
+            --white: #ffffff;
+            --heart: #e74c3c;
+        }
+
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); margin: 0; padding: 20px; }
+        header { text-align: center; color: var(--primary); margin-bottom: 20px; }
+        .container { max-width: 500px; margin: 0 auto; }
+
+        /* Criador de Post */
+        .post-creator {
+            background: var(--white);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        input, textarea {
+            width: 100%; margin-bottom: 10px; padding: 12px;
+            border: 1px solid #ddd; border-radius: 10px; box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        .btn-post {
+            background: var(--primary); color: white; border: none;
+            padding: 10px 20px; border-radius: 20px; cursor: pointer;
+            font-weight: bold; width: 100%; transition: 0.3s;
+        }
+
+        /* Card de Postagem */
+        .post {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-left: 5px solid var(--primary);
+        }
+
+        .post h3 { margin: 0 0 10px 0; color: var(--secondary); display: flex; align-items: center; }
+        .post p { color: #333; line-height: 1.5; margin-bottom: 15px; }
+        
+        .post-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
+
+        .btn-like {
+            background: #fff0e0;
+            border: none;
+            color: var(--primary);
+            padding: 8px 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .btn-like:hover { background: var(--primary); color: white; }
+        .btn-like.active { background: var(--heart); color: white; }
+
+        .post-time { font-size: 0.75em; color: #999; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🐾 PetGram</h1>
+</header>
+
+<div class="container">
+    <div class="post-creator">
+        <input type="text" id="petName" placeholder="Nome do Pet (ex: Totó)">
+        <textarea id="postContent" rows="2" placeholder="O que está acontecendo no mundo pet?"></textarea>
+        <button class="btn-post" onclick="publishPost()">Publicar Latido 🦴</button>
+    </div>
+
+    <div id="feed">
+        <div class="post">
+            <h3>🐱 Luna</h3>
+            <p>Dormi 18 horas seguidas hoje. Recorde batido com sucesso! Alguém mais nessa vibe? 😴</p>
+            <div class="post-footer">
+                <button class="btn-like" onclick="likePost(this)">📢 Latir (12)</button>
+                <span class="post-time">há 2 horas</span>
+            </div>
+        </div>
+
+        <div class="post">
+            <h3>🐶 Rex</h3>
+            <p>O humano disse que ia passear, mas me levou no veterinário. Traição nível máximo. 😒💉</p>
+            <div class="post-footer">
+                <button class="btn-like" onclick="likePost(this)">📢 Latir (45)</button>
+                <span class="post-time">há 5 horas</span>
+            </div>
+        </div>
+
+        <div class="post">
+            <h3>🐹 Stuart</h3>
+            <p>Alguém sabe onde escondi minha semente de girassol? Esqueci o esconderijo de novo...</p>
+            <div class="post-footer">
+                <button class="btn-like" onclick="likePost(this)">📢 Latir (5)</button>
+                <span class="post-time">há 8 horas</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Função para publicar novo post
+    function publishPost() {
+        const name = document.getElementById('petName').value;
+        const content = document.getElementById('postContent').value;
+        const feed = document.getElementById('feed');
+
+        if (!name || !content) {
+            alert("Ei! O pet precisa de um nome e de uma história!");
+            return;
+        }
+
+        const postDiv = document.createElement('div');
+        postDiv
